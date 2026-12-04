@@ -39,7 +39,7 @@ libcblas:
 libxcb:
 - '1'
 llvm_openmp:
-- '21'
+- '22'
 lz4_c:
 - '1.11'
 macos_machine:
