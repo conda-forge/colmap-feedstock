@@ -61,7 +61,7 @@ outputs:
         - cmake
         - if: unix
           then: make
-        - pkg-config
+        - pkgconf
         - ninja
         - if: osx
           then: llvm-openmp
@@ -107,10 +107,7 @@ outputs:
             # avoid pulling the CUDA build of faiss (and with it CUDA) into cpu builds
             - faiss * [build="*_cpu"]
             - libfaiss * [build="*_cpu"]
-        # Build against Qt 6.11.2 until pyside6 6.11.3 is on conda-forge
-        # (conda-forge/pyside2-feedstock#308); built against 6.11.3, colmap and
-        # pycolmap cannot be installed next to pyside6 6.11.2.
-        - qt6-main <6.11.3
+        - qt6-main
         - git
         - flann
         - sqlite
@@ -305,7 +302,7 @@ outputs:
           then: vlfeat
         - if: unix and dep_license_family == "gpl"
           then: gmp
-        - qt6-main <6.11.3  # see the colmap output
+        - qt6-main
         - lz4-c
         - fmt
         - libfaiss
