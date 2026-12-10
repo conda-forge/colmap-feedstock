@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   version: "4.2.1"
-  build_number: 10
+  build_number: 11
 
   cuda: ${{ "enabled" if cuda_compiler_version != "None" else "disabled" }}
   cuda_build_string: cuda_${{ cuda_compiler_version | version_to_buildstring }}
@@ -310,6 +310,10 @@ outputs:
         # run_exports (libopenimageio >=x.y.z,<x.(y+1)), and only this name is
         # tracked by the global pinning / migrator.
         - libopenimageio
+        # _core links libonnxruntime (through the static colmap libraries), so
+        # onnxruntime-cpp must be in host for its run_exports to pin it.
+        - if: not (osx and x86_64)
+          then: onnxruntime-cpp
         - if: cuda == "enabled"
           then:
             - cuda-cudart-dev ${{ cuda_compiler_version }}.*
@@ -318,6 +322,9 @@ outputs:
       run:
         - python
         - numpy
+        # _core statically links the colmap libraries of this exact build, so
+        # keep the two in lockstep (colmap's own run_exports only pin x.x).
+        - ${{ pin_subpackage('colmap', exact=True) }}
         - if: dep_license_family == "lgpl"
           then: ceres-solver * [build="*lgpl*"]
         - if: dep_license_family == "lgpl"
