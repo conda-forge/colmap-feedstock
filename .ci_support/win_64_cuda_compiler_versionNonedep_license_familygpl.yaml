@@ -57,6 +57,8 @@ python:
 - 3.12.* *_cpython
 - 3.13.* *_cp313
 - 3.14.* *_cp314
+qt6_main:
+- '6.11'
 sqlite:
 - '3'
 suitesparse:
